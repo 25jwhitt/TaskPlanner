@@ -1,0 +1,99 @@
+:root {
+    --border: gray;
+    --primary: black;
+}
+
+body {
+    background: whitesmoke;
+    color: black;
+}
+
+a {
+    color: black;
+}
+
+    a:hover {
+        color: dimgray;
+    }
+
+.shell {
+    width: 90%;
+    margin: auto;
+}
+
+.site-header {
+    background: white;
+    padding: 10px;
+    border-bottom: 1px solid gray;
+}
+
+.navigation, .nav-links, .account-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.account-links {
+    margin-left: auto;
+}
+
+.brand {
+    color: black;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.main-content {
+    padding-top: 20px;
+}
+
+.hero, .panel {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+
+.btn-primary, .btn-outline-secondary {
+    background: transparent;
+    color: black;
+    border: none;
+}
+
+    .btn-primary:hover, .btn-outline-secondary:hover {
+        background: transparent;
+        color: black;
+        text-decoration: underline;
+    }
+
+    .btn-primary:active, .btn-outline-secondary:active {
+        background: transparent !important;
+        color: black !important;
+    }
+
+.form-control:focus, .form-select:focus {
+    border-color: gray;
+    box-shadow: none;
+}
+
+.form-check-input:checked {
+    background-color: black;
+    border-color: black;
+}
+
+.btn:focus-visible, .form-check-input:focus {
+    outline: 2px solid gray;
+    box-shadow: none;
+ 
+}
+
+#account, #registerForm {
+    max-width: 450px;
+}

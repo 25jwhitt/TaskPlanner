@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <h1>Task Planner</h1>
+    <p>A website to help you organize some of your many tasks in life.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>Welcome back.</p>
+    }
+</section>
+
+<div class="feature-grid">
+    <section class="panel">
+        <h2>Organize</h2>
+    </section>
+
+    <section class="panel">
+        <h2>Prioritize</h2>
+    </section>
+
+    <section class="panel">
+        <h2>Deadlines</h2>
+    </section>
+</div>
