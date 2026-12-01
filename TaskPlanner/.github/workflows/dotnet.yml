@@ -1,0 +1,36 @@
+name: .NET
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.12'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build -c Release --no-restore
+
+      - name: Restore EF tools
+        run: dotnet tool restore
+
+      - name: Check migrations
+        run: dotnet ef migrations has-pending-model-changes --project TaskPlanner --startup-project TaskPlanner --configuration Release --no-build
+
+      - name: Update database
+        run: dotnet ef database update --project TaskPlanner --startup-project TaskPlanner --configuration Release --no-build
