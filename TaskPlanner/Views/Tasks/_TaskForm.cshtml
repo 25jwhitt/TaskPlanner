@@ -1,0 +1,29 @@
+﻿@model TaskPlanner.Models.TaskInput
+
+<div asp-validation-summary="ModelOnly"></div>
+
+<div class="field">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" />
+    <span asp-validation-for="Title"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" rows="4"></textarea>
+    <span asp-validation-for="Description"></span>
+</div>
+
+<div class="field">
+    <label asp-for="DueDate"></label>
+    <input asp-for="DueDate" type="date" />
+    <span asp-validation-for="DueDate"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Priority"></label>
+    <select asp-for="Priority"
+            asp-items="Html.GetEnumSelectList<TaskPlanner.Models.Priority>()">
+    </select>
+    <span asp-validation-for="Priority"></span>
+</div>

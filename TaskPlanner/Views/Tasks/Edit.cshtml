@@ -1,0 +1,20 @@
+﻿@model TaskPlanner.Models.TaskInput
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<h1>Edit Task</h1>
+
+<form asp-action="Edit"
+      asp-route-id="@ViewBag.TaskId"
+      method="post"
+      class="task-form">
+
+    <partial name="_TaskForm" model="Model" />
+
+    <button type="submit">Save Changes</button>
+
+    <a asp-action="Index">Cancel</a>
+
+</form>

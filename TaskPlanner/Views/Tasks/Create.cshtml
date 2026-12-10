@@ -1,0 +1,20 @@
+﻿@model TaskPlanner.Models.TaskInput
+
+@{
+    ViewData["Title"] = "Add Task";
+}
+
+<h1>Add Task</h1>
+
+<form asp-action="Create" method="post" class="task-form">
+
+    <partial name="_TaskForm" model="Model" />
+
+    <button type="submit">Add Task</button>
+    <a asp-action="Index">Cancel</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
