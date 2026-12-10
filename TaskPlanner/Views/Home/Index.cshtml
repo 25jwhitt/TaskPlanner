@@ -1,27 +1,106 @@
-﻿@{
-    ViewData["Title"] = "Home";
+﻿@model TaskPlanner.Models.PlannerDashboard
+
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<section class="hero">
-    <h1>Task Planner</h1>
-    <p>A website to help you organize some of your many tasks in life.</p>
+<h1>Dashboard</h1>
 
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <p>Welcome back.</p>
-    }
-</section>
+<p>Keep track of your tasks and upcoming deadlines.</p>
 
-<div class="feature-grid">
-    <section class="panel">
-        <h2>Organize</h2>
-    </section>
+<a class="button"
+   asp-controller="Tasks"
+   asp-action="Create">Add Task</a>
 
-    <section class="panel">
-        <h2>Prioritize</h2>
-    </section>
+<div class="dashboard-summary">
 
-    <section class="panel">
-        <h2>Deadlines</h2>
-    </section>
+    <div>
+        <h2>@Model.Total</h2>
+        <p>Total Tasks</p>
+    </div>
+
+    <div>
+        <h2>@Model.Incomplete</h2>
+        <p>Incomplete</p>
+    </div>
+
+    <div>
+        <h2>@Model.Completed</h2>
+        <p>Completed</p>
+    </div>
+
+    <div>
+        <h2>@Model.Overdue</h2>
+        <p>Overdue</p>
+    </div>
+
 </div>
+
+<h2>Important Tasks</h2>
+
+@if (Model.Important.Count == 0)
+{
+    <p>No important or overdue tasks.</p>
+}
+else
+{
+    @foreach (var task in Model.Important)
+    {
+        <div class="task-row">
+
+            <h3>
+                <a asp-controller="Tasks"
+                   asp-action="Edit"
+                   asp-route-id="@task.Id">
+                    @task.Title
+                </a>
+            </h3>
+
+            <p>Priority: @task.Priority</p>
+
+            <p>
+                Due: @(task.DueDate?.ToString("MMM d, yyyy") ?? "No deadline")
+            </p>
+
+            @if (task.DueDate.HasValue &&
+                task.DueDate.Value < DateOnly.FromDateTime(DateTime.Today))
+            {
+                <strong class="overdue">Overdue</strong>
+            }
+
+        </div>
+    }
+}
+
+<h2>Upcoming Deadlines</h2>
+
+<p>Tasks due within the next 7 days.</p>
+
+@if (Model.Upcoming.Count == 0)
+{
+    <p>No upcoming deadlines.</p>
+}
+else
+{
+    @foreach (var task in Model.Upcoming)
+    {
+        <div class="task-row">
+
+            <h3>
+                <a asp-controller="Tasks"
+                   asp-action="Edit"
+                   asp-route-id="@task.Id">
+                    @task.Title
+                </a>
+            </h3>
+
+            <p>Due: @task.DueDate?.ToString("MMM d, yyyy")</p>
+
+        </div>
+    }
+}
+
+<p>
+    <a asp-controller="Tasks"
+       asp-action="Index">View All Tasks</a>
+</p>
