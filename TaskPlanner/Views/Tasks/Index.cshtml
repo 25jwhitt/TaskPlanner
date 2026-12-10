@@ -6,11 +6,72 @@
 
 <h1>Tasks</h1>
 
-<a asp-controller="Tasks" asp-action="Create">Add Task</a>
+<a class="button" asp-action="Create">Add Task</a>
+<form asp-action="Index" method="get" class="filters">
+
+    <div class="field">
+        <label for="search">Search</label>
+
+        <input id="search"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="Search tasks" />
+    </div>
+
+    <div class="field">
+        <label for="status">Status</label>
+
+        <select id="status" name="status">
+
+            <option value="">All Tasks</option>
+
+            <option value="incomplete"
+                    selected="@(ViewBag.Status == "incomplete")">
+                Incomplete
+            </option>
+
+            <option value="completed"
+                    selected="@(ViewBag.Status == "completed")">
+                Completed
+            </option>
+
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="priority">Priority</label>
+
+        <select id="priority" name="priority">
+
+            <option value="">All Priorities</option>
+
+            <option value="Low"
+                    selected="@(ViewBag.Priority == "Low")">
+                Low
+            </option>
+
+            <option value="Normal"
+                    selected="@(ViewBag.Priority == "Normal")">
+                Normal
+            </option>
+
+            <option value="High"
+                    selected="@(ViewBag.Priority == "High")">
+                High
+            </option>
+
+        </select>
+    </div>
+
+    <button type="submit">Filter</button>
+
+    <a asp-action="Index">Clear</a>
+
+</form>
 
 @if (!Model.Any())
 {
-    <p>No tasks have been added.</p>
+    <p>No tasks found.</p>
 }
 else
 {

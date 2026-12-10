@@ -12,9 +12,46 @@ public class TasksController : Controller
         _planner = planner;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(
+        string? search,
+        string? status,
+        string? priority)
     {
-        return View(await _planner.ListAsync());
+        var tasks = await _planner.ListAsync();
+
+        IEnumerable<PlannerTask> results = tasks;
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            search = search.Trim();
+
+            results = results.Where(t =>
+                t.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                (t.Description?.Contains(
+                    search,
+                    StringComparison.OrdinalIgnoreCase) ?? false));
+        }
+
+        if (status == "incomplete")
+        {
+            results = results.Where(t => !t.IsCompleted);
+        }
+        else if (status == "completed")
+        {
+            results = results.Where(t => t.IsCompleted);
+        }
+
+        if (Enum.TryParse<Priority>(priority, true, out var selectedPriority)
+            && Enum.IsDefined(selectedPriority))
+        {
+            results = results.Where(t => t.Priority == selectedPriority);
+        }
+
+        ViewBag.Search = search;
+        ViewBag.Status = status;
+        ViewBag.Priority = priority;
+
+        return View(results.ToList());
     }
 
     [HttpGet]
