@@ -23,7 +23,13 @@ builder.Services.AddControllersWithViews(options =>
 });
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var database = scope.ServiceProvider
+        .GetRequiredService<PlannerDbContext>();
 
+    database.Database.Migrate();
+}
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -35,5 +41,15 @@ app.UseRouting();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapGet("/api/status", async (PlannerService planner) =>
+{
+    var tasks = await planner.ListAsync();
 
+    return Results.Ok(new
+    {
+        total = tasks.Count,
+        completed = tasks.Count(t => t.IsCompleted),
+        incomplete = tasks.Count(t => !t.IsCompleted)
+    });
+});
 app.Run();
